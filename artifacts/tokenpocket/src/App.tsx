@@ -8,6 +8,7 @@ import Home from "@/pages/Home";
 import Download from "@/pages/Download";
 import DAppStore from "@/pages/DAppStore";
 import Blog from "@/pages/Blog";
+import BlogPost from "@/pages/BlogPost";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -21,6 +22,7 @@ function Router() {
         <Route path="/download/app" component={Download} />
         <Route path="/download" component={Download} />
         <Route path="/dappstore" component={DAppStore} />
+        <Route path="/blog/:id" component={BlogPost} />
         <Route path="/blog" component={Blog} />
         <Route component={NotFound} />
       </Switch>
