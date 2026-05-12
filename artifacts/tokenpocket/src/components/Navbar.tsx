@@ -88,8 +88,6 @@ function MobileAccordion({
             <a
               key={item.label}
               href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
               onClick={onClose}
               className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-muted-foreground hover:text-[#2980FE] hover:bg-blue-50 dark:hover:bg-blue-950/20 transition-colors"
             >
@@ -278,7 +276,6 @@ export default function Navbar() {
                 <a
                   key={item.label}
                   href={item.href}
-                  {...(!item.internal && { target: "_blank", rel: "noopener noreferrer" })}
                   className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#F5F8FF] dark:hover:bg-blue-950/20 transition-colors group"
                 >
                   <img
