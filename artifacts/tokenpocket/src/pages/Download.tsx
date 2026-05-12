@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Shield, ChevronRight, QrCode } from "lucide-react";
+import { ChevronRight, QrCode } from "lucide-react";
 import { useLang } from "@/i18n/context";
 import Footer from "@/components/Footer";
 
@@ -8,6 +8,32 @@ const TP_BASE = "https://www.tokenpocket.pro";
 
 type Tab = "android" | "ios" | "extension";
 
+/* ── Platform SVG icons ─────────────────────────────────── */
+function AndroidIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M6.18 15.64a2.18 2.18 0 0 1-2.18-2.18V9.5a2.18 2.18 0 1 1 4.36 0v3.96a2.18 2.18 0 0 1-2.18 2.18M17.82 15.64a2.18 2.18 0 0 1-2.18-2.18V9.5a2.18 2.18 0 1 1 4.36 0v3.96a2.18 2.18 0 0 1-2.18 2.18M15.88 1.95l1.36-2.35a.28.28 0 0 0-.1-.38.28.28 0 0 0-.38.1L15.37 1.7A8.72 8.72 0 0 0 12 1.1c-1.2 0-2.34.23-3.38.62L7.24 1.32a.28.28 0 0 0-.38-.1.28.28 0 0 0-.1.38l1.36 2.35A8.7 8.7 0 0 0 3.27 10h17.46a8.7 8.7 0 0 0-4.85-6.05M9.5 7a.75.75 0 1 1 0-1.5A.75.75 0 0 1 9.5 7m5 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5M3.27 10v8.73C3.27 19.99 4.28 21 5.55 21h12.9c1.27 0 2.28-1.01 2.28-2.27V10H3.27z" />
+    </svg>
+  );
+}
+
+function AppleIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+    </svg>
+  );
+}
+
+function ExtensionIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5c1.5 0 2.7 1.2 2.7 2.7S5 16.2 3.5 16.2H2V20a2 2 0 0 0 2 2h3.8v-1.5c0-1.5 1.2-2.7 2.7-2.7s2.7 1.2 2.7 2.7V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z" />
+    </svg>
+  );
+}
+
+/* ── QR Modal ───────────────────────────────────────────── */
 function QRModal({ onClose }: { onClose: () => void }) {
   return (
     <div
@@ -44,15 +70,31 @@ function QRModal({ onClose }: { onClose: () => void }) {
   );
 }
 
+/* ── Main Component ─────────────────────────────────────── */
 export default function Download() {
   const { lang, t } = useLang();
   const [tab, setTab] = useState<Tab>("android");
   const [showQR, setShowQR] = useState(false);
 
-  const tabs: { key: Tab; label: string; icon: string }[] = [
-    { key: "android", label: t.download.tabAndroid, icon: "🤖" },
-    { key: "ios", label: t.download.tabIos, icon: "🍎" },
-    { key: "extension", label: t.download.tabExtension, icon: "🧩" },
+  const tabs: { key: Tab; label: string; icon: React.ReactNode; color: string }[] = [
+    {
+      key: "android",
+      label: t.download.tabAndroid,
+      icon: <AndroidIcon className="w-4 h-4" />,
+      color: "text-[#3DDC84]",
+    },
+    {
+      key: "ios",
+      label: t.download.tabIos,
+      icon: <AppleIcon className="w-4 h-4" />,
+      color: "text-gray-800 dark:text-gray-200",
+    },
+    {
+      key: "extension",
+      label: t.download.tabExtension,
+      icon: <ExtensionIcon className="w-4 h-4" />,
+      color: "text-[#2980FE]",
+    },
   ];
 
   const content = {
@@ -111,7 +153,7 @@ export default function Download() {
     ios: {
       title: t.download.iosTitle,
       desc: t.download.iosDesc,
-      phoneImg: "/img/ios-mobile-en.a46e044.png",
+      phoneImg: "/img/iphone-2-en.837802f.png",
       actions: (
         <div className="flex flex-wrap gap-3 mb-4">
           <a
@@ -120,7 +162,7 @@ export default function Download() {
             rel="noopener noreferrer"
           >
             <img
-              src="/img/ios-2-en.b0dc58d.png"
+              src="/img/ios-en.09ca8f1.png"
               alt="App Store"
               className="h-12 object-contain"
               onError={(e) => {
@@ -141,7 +183,7 @@ export default function Download() {
     extension: {
       title: t.download.extensionTitle,
       desc: t.download.extensionDesc,
-      phoneImg: "/img/extension-en.a3d1d11.png",
+      phoneImg: "/img/extension-mobile-en.f4f5a81.png",
       actions: (
         <div className="flex flex-wrap gap-3 mb-4">
           <a
@@ -150,7 +192,7 @@ export default function Download() {
             rel="noopener noreferrer"
           >
             <img
-              src="/img/chrome-en.bafe53e.png"
+              src="/img/extension-en.58357d2.png"
               alt="Chrome Web Store"
               className="h-12 object-contain"
               onError={(e) => {
@@ -165,6 +207,7 @@ export default function Download() {
   };
 
   const active = content[tab];
+  const activeTab = tabs.find((t) => t.key === tab)!;
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -174,7 +217,7 @@ export default function Download() {
         {/* Tab bar */}
         <div className="flex justify-center pt-8 pb-4 px-4">
           <div className="inline-flex border border-gray-200 dark:border-gray-700 rounded-full p-1 bg-white dark:bg-gray-900 shadow-sm">
-            {tabs.map(({ key, label, icon }) => (
+            {tabs.map(({ key, label, icon, color }) => (
               <button
                 key={key}
                 onClick={() => setTab(key)}
@@ -184,7 +227,7 @@ export default function Download() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <span>{icon}</span>
+                <span className={tab === key ? color : ""}>{icon}</span>
                 {label}
               </button>
             ))}
@@ -202,7 +245,7 @@ export default function Download() {
             className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
           >
             <div className="grid md:grid-cols-2 gap-10 items-center">
-              {/* Phone mockup */}
+              {/* Phone / browser mockup */}
               <div className="flex justify-center">
                 <img
                   src={active.phoneImg}
@@ -216,6 +259,9 @@ export default function Download() {
 
               {/* Details */}
               <div>
+                <div className={`flex items-center gap-2 mb-2 ${activeTab.color}`}>
+                  {activeTab.icon}
+                </div>
                 <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">
                   {active.title}
                 </h1>
