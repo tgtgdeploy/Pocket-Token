@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "TokenPocket Clone"
+version = "1.0.0"
+id = "artifacts/tokenpocket"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24942
+
+[services.development]
+run = "pnpm --filter @workspace/tokenpocket run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/tokenpocket", "run", "build" ]
+publicDir = "artifacts/tokenpocket/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24942"
+BASE_PATH = "/"
